@@ -8,11 +8,11 @@ DeskButler: je digitale butler voor e-mail, taken, notities, downloads en meer, 
 
 [▶ Bekijk de uitlegvideo](https://dravenlock.nl/video/DeskButler.mp4) (ongeveer 2 minuten, Nederlands)
 
-*Categorie: Systeem en beveiliging · versie 6.7.3*
+*Categorie: Systeem en beveiliging · versie 6.7.4*
 
 ## ⬇️ Downloaden (Windows, geen Python nodig)
 
-### [👉 Download DeskButler 6.7.3](https://github.com/mbrv4ever/DeskButler/releases/latest)
+### [👉 Download DeskButler 6.7.4](https://github.com/mbrv4ever/DeskButler/releases/latest)
 
 1. Klik op de link en download het **.zip**-bestand.
 2. Pak het uit: rechtsklik → **Alles uitpakken...**

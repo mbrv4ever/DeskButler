@@ -5,6 +5,7 @@ beautifulsoup4
 requests
 sounddevice
 numpy
+keyboard
 # Optioneel - alleen nodig voor spraakherkenning (microfoon):
 # SpeechRecognition
 # pyaudio

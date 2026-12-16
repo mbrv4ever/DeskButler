@@ -4,7 +4,7 @@ DeskButler - persoonlijke desktop-assistent voor Windows.
 Eén bestand met alle functionaliteit en assets ingebed:
   - Animerende butler (rechtsonder, met lipsync en muis-volgende ogen)
   - Systeemvak met menu
-  - Zoekvenster (Shift+V)
+  - Zoekvenster (Ctrl+Alt+B)
   - Browser, e-mail, agenda, snelgids, instellingen
 
 Run met: python deskbutler.py
@@ -368,7 +368,7 @@ DEFAULTS = {
     "butler_scale": 1.0,
     "high_contrast": True,
     "font_size": 16,
-    "hotkey_search": "shift+v",
+    "hotkey_search": "ctrl+alt+b",
     "hotkey_read_clipboard": "ctrl+shift+l",
     "news_country": "nl",
     "default_search_engine": "duckduckgo",  # duckduckgo, bing, google, startpage, qwant, brave
@@ -798,7 +798,7 @@ TRANSLATIONS = {
             "Stem: Neuvoice (CPU-vriendelijk)."
         ),
         # Tray menu
-        "menu_search": "Zoeken (Shift+V)",
+        "menu_search": "Zoeken (Ctrl+Alt+B)",
         "menu_email": "E-mail openen",
         "menu_browser": "Browser openen",
         "menu_calendar": "Agenda openen",
@@ -904,7 +904,7 @@ TRANSLATIONS = {
             "email, browser, calendar and search.\n\n"
             "Voice: Neuvoice (CPU-friendly)."
         ),
-        "menu_search": "Search (Shift+V)",
+        "menu_search": "Search (Ctrl+Alt+B)",
         "menu_email": "Open email",
         "menu_browser": "Open browser",
         "menu_calendar": "Open calendar",
@@ -998,7 +998,7 @@ TRANSLATIONS = {
             "Ein sprechender Assistent mit E-Mail, Browser, Kalender und Suche.\n\n"
             "Stimme: Neuvoice (CPU-freundlich)."
         ),
-        "menu_search": "Suchen (Shift+V)",
+        "menu_search": "Suchen (Ctrl+Alt+B)",
         "menu_email": "E-Mail öffnen",
         "menu_browser": "Browser öffnen",
         "menu_calendar": "Kalender öffnen",
@@ -1092,7 +1092,7 @@ TRANSLATIONS = {
             "Un assistant parlant avec courriel, navigateur, agenda et recherche.\n\n"
             "Voix : Neuvoice (sans GPU)."
         ),
-        "menu_search": "Rechercher (Shift+V)",
+        "menu_search": "Rechercher (Ctrl+Alt+B)",
         "menu_email": "Ouvrir le courriel",
         "menu_browser": "Ouvrir le navigateur",
         "menu_calendar": "Ouvrir l'agenda",
@@ -1472,7 +1472,7 @@ def apply_accessibility(root: QWidget):
 
 # Centrale versie-info
 APP_NAME = "DeskButler"
-APP_VERSION = "6.7.3"
+APP_VERSION = "6.7.4"
 AUTHOR_NAME = "Dravenlock"
 WEBSITE_URL = "https://dravenlock.nl/"
 UPDATE_CHECK_URL = "https://dravenlock.nl/downloads/Deskbutler.txt"
@@ -7234,7 +7234,7 @@ class HotkeyManager(QObject):
             print("[hotkeys] 'keyboard' library niet geïnstalleerd. Hotkeys uitgeschakeld.")
             return
 
-        hotkey_search = config.get("hotkey_search", "shift+v")
+        hotkey_search = config.get("hotkey_search", "ctrl+alt+b")
         hotkey_clipboard = config.get("hotkey_read_clipboard", "ctrl+shift+l")
 
         def listen():
@@ -10779,8 +10779,8 @@ class TrayManager(QObject):
         menu.setFont(font)
 
         act_search = QAction(_("menu_search"), menu)
-        act_search.setStatusTip("Stel een vraag of zoek iets op (Shift+V)")
-        act_search.setToolTip("Stel een vraag of zoek iets op (Shift+V)")
+        act_search.setStatusTip("Stel een vraag of zoek iets op (Ctrl+Alt+B)")
+        act_search.setToolTip("Stel een vraag of zoek iets op (Ctrl+Alt+B)")
         act_search.triggered.connect(self.open_search.emit)
         menu.addAction(act_search)
 
@@ -11281,7 +11281,7 @@ class _SearchInputEdit(QPlainTextEdit):
 
 
 class SearchWindow(QWidget):
-    """Zoekvenster dat verschijnt bij Shift+V of vanuit het tray-menu."""
+    """Zoekvenster dat verschijnt bij Ctrl+Alt+B of vanuit het tray-menu."""
 
     open_in_browser = Signal(str)  # url om in browser te openen
 
@@ -14426,7 +14426,7 @@ SECTIONS = [
 Mijn naam is Alfred, uw persoonlijke desktop-butler. Ik verschijn rechtsonder op uw scherm
 en help u graag met dagelijkse taken.
 
-Klik op mij wanneer u mij nodig heeft, of druk op Shift+V om mij iets te vragen.
+Klik op mij wanneer u mij nodig heeft, of druk op Ctrl+Alt+B om mij iets te vragen.
 
 In deze gids leg ik u alle functies kort uit. Selecteer een onderwerp links en klik op
 "Sectie voorlezen" als u de tekst liever wilt horen dan lezen.
@@ -14434,7 +14434,7 @@ In deze gids leg ik u alle functies kort uit. Selecteer een onderwerp links en k
 NIEUW IN DEZE VERSIE (v2.3)
   - Update-check bij opstart: als er een nieuwe versie is, ziet u dat direct
   - Info-venster met versie, maker (Dravenlock), website link
-  - Cursor staat automatisch in tekstveld bij Shift+V (typ direct!)
+  - Cursor staat automatisch in tekstveld bij Ctrl+Alt+B (typ direct!)
   - Stem-bug opgelost: spraak werkt nu betrouwbaar (oneindige recursie fix)
   - Instellingen-venster groter + scrollbaar: opslaan-knop altijd zichtbaar
   - Verbeterde thread-veiligheid van AI-statusballonnen
@@ -14520,7 +14520,7 @@ maximaal 1200 tekens; de rest kapt af.
 Stop me op elk moment met een klik of met Escape.
 """),
     ("Snelle antwoorden", """
-In het zoekvenster (Shift+V) krijgt u direct antwoord op deze soorten vragen:
+In het zoekvenster (Ctrl+Alt+B) krijgt u direct antwoord op deze soorten vragen:
 
 TIJD
   'hoe laat is het'    'wat is de tijd'
@@ -14966,7 +14966,7 @@ COOKIE-BANNERS (🍪)
 
 STANDAARD ZOEKMACHINE
   In Instellingen → tab "Browser" kunt u kiezen welke zoekmachine als eerste wordt
-  gebruikt voor algemene vragen via Shift+V. Opties:
+  gebruikt voor algemene vragen via Ctrl+Alt+B. Opties:
     - DuckDuckGo (privacy, standaard)
     - Bing
     - Startpage (privacy, gebruikt Google-index)
